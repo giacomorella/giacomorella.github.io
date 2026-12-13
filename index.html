@@ -1,178 +1,423 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Postdoctoral researcher, UQAM"/>
 <meta name="author" content="Giacomo Rella"/>
-<meta name="theme-color" content="#222222"/>
-<link rel="stylesheet" crossorigin="anonymous" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"/>
-<link rel="stylesheet" href="assets/style-2.css"/>
+<meta name="theme-color" content="#0b0b0b"/>
 <title>Giacomo Rella</title>
+
+<!-- Font: Hanken Grotesk (free, close to Monument Grotesk). To try another, change the family name here and in --font below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+  :root {
+    --font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --sidebar: 260px;
+  }
+  /* Dark theme (default) */
+  :root, html[data-theme="dark"] {
+    --bg: #0b0b0b;      /* page background */
+    --base: #a8a8a8;    /* body text */
+    --accent: #e0574a;  /* links, headings, paper titles (lighter red, readable on black) */
+    --dark: #f4f4f4;    /* name, active menu item, hover */
+    --muted: #777;      /* menu and side links */
+    --journal: #d6d6d6; /* journal names */
+    --line: #2a2a2a;    /* thin lines */
+    --sep: #444;        /* the | between links */
+    --hoverline: #555;  /* button border on hover */
+    --bar: rgba(11,11,11,.96); /* top bar on phones */
+  }
+  /* Light theme */
+  html[data-theme="light"] {
+    --bg: #fff;
+    --base: #444;
+    --accent: #a00;
+    --dark: #111;
+    --muted: #6e6e6e;
+    --journal: #222;
+    --line: #d4d4d4;
+    --sep: #bbb;
+    --hoverline: #bbb;
+    --bar: rgba(255,255,255,.96);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--base);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .25s, color .25s;
+  }
+  a { color: var(--accent); text-decoration: none; transition: color .2s; }
+  a:hover { color: var(--dark); }
+  strong { font-weight: 500; }
+
+  /* ---------- Language switching ---------- */
+  html[data-lang="en"] .fr, html[data-lang="en"] .it,
+  html[data-lang="fr"] .en, html[data-lang="fr"] .it,
+  html[data-lang="it"] .en, html[data-lang="it"] .fr { display: none !important; }
+
+  /* ---------- Left sidebar ---------- */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar);
+    padding: 72px 32px 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .name {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav a {
+    color: var(--muted);
+    font-size: 15px;
+    padding-left: 12px;
+    border-left: 1px solid transparent;
+  }
+  .nav a:hover { color: var(--dark); }
+  .nav a.active { color: var(--dark); border-left-color: var(--accent); }
+
+  .links { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--dark); }
+
+  .controls { display: flex; align-items: center; gap: 12px; }
+  .lang-switch { display: flex; gap: 4px; font-size: 13px; }
+  .lang-switch button, .theme-toggle {
+    font: inherit;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .theme-toggle { font-size: 14px; line-height: 1.3; padding: 1px 7px; }
+  .lang-switch button:hover, .theme-toggle:hover { color: var(--dark); border-color: var(--hoverline); }
+  .lang-switch button[aria-pressed="true"] { color: var(--bg); background: var(--dark); border-color: var(--dark); }
+
+  /* ---------- Main content ---------- */
+  main {
+    margin-left: var(--sidebar);
+    max-width: 760px;
+    padding: 64px 48px 50vh 32px;
+  }
+  section { scroll-margin-top: 48px; padding-top: 8px; margin-bottom: 64px; }
+  h2 {
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: -0.005em;
+  }
+  #about p { margin: 0 0 16px; }
+
+  .paper {
+    margin: 0 0 22px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+  .journal { font-style: italic; color: var(--journal); }
+  .papertitle { color: var(--accent); font-weight: 300; }
+  a .papertitle:hover { color: var(--dark); }
+  .note { font-style: italic; }
+  .tagsep { padding: 0 6px; color: var(--sep); }
+
+  /* ---------- Mobile: sidebar becomes a top bar ---------- */
+  @media (max-width: 820px) {
+    .sidebar {
+      position: sticky;
+      top: 0;
+      width: auto;
+      bottom: auto;
+      padding: 16px 20px 12px;
+      gap: 10px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--line);
+      z-index: 10;
+    }
+    .name { font-size: 22px; }
+    .nav { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+    .nav a { padding-left: 0; border-left: 0; font-size: 14px; }
+    .nav a.active { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    .links { display: none; }
+    .controls { position: absolute; top: 18px; right: 20px; gap: 8px; }
+    main { margin-left: 0; padding: 28px 20px 40vh; }
+    section { scroll-margin-top: 140px; }
+    .mobile-links { display: block !important; }
+  }
+  .mobile-links { display: none; }
+</style>
+
+<script>
+  // Pick the language before the page draws: saved choice, else browser language, else English.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var nav = (navigator.language || "en").slice(0, 2);
+    var lang = saved || (["fr", "it"].indexOf(nav) >= 0 ? nav : "en");
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.setAttribute("lang", lang);
+
+    // Theme: saved choice, else dark.
+    var theme = null;
+    try { theme = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+  })();
+</script>
 </head>
+
 <body>
-<div class="container pt-5 allstuffp">
-  <div class="row pt-5 allstuff">
-    <div class="col-md-4 pt-5">  
-      <div class="fixed-posi">
-        <!-- Name block (was missing) -->
-        <p class="name">Giacomo Rella</p>
-        <div><a class="menulink" href="https://scholar.google.it/citations?user=Tx_LSSMAAAAJ&amp;hl=it" target="_blank">Google Scholar</a></div>
-        <div><a class="menulink" href="mailto:rella.gia@gmail.com" target="_blank">Email address</a></div>
-        <div><a class="menulink" href="https://github.com/giacomorella" target="_blank">Github</a></div>
-        <div><a class="menulink" href="https://www.linkedin.com/in/giacomo-rella-a600345a/" target="_blank">Linkedin</a></div>
-        <div><a class="menulink" href="https://goodreads.com/giacomorella" target="_blank">Goodreads</a></div>
-      </div>
+
+<aside class="sidebar">
+  <p class="name">Giacomo Rella</p>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#about"><span class="en">About</span><span class="fr">À propos</span><span class="it">Chi sono</span></a>
+    <a href="#publications"><span class="en">Publications</span><span class="fr">Publications</span><span class="it">Pubblicazioni</span></a>
+    <a href="#working-papers"><span class="en">Working papers</span><span class="fr">Cahiers de recherche</span><span class="it">Working paper</span></a>
+    <a href="#work-in-progress"><span class="en">Work in progress</span><span class="fr">Recherche en cours</span><span class="it">Ricerche in corso</span></a>
+    <a href="#other-works"><span class="en">Other works</span><span class="fr">Autres travaux</span><span class="it">Altri lavori</span></a>
+    <a href="#teaching"><span class="en">Teaching</span><span class="fr">Enseignement</span><span class="it">Didattica</span></a>
+    <a href="#other"><span class="en">Other</span><span class="fr">Autres</span><span class="it">Altro</span></a>
+  </nav>
+
+  <div class="links">
+    <a href="https://scholar.google.it/citations?user=Tx_LSSMAAAAJ&amp;hl=it" target="_blank">Google Scholar</a>
+    <a href="mailto:rella.gia@gmail.com">Email</a>
+    <a href="https://github.com/giacomorella" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/giacomo-rella-a600345a/" target="_blank">LinkedIn</a>
+  </div>
+
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="fr">FR</button>
+      <button type="button" data-set-lang="it">IT</button>
     </div>
+    <button type="button" class="theme-toggle" id="theme-toggle"></button>
+  </div>
+</aside>
 
-    <div class="col-md-8 pt-5 about">
-      <p class="lang-block">
-        I am a postdoctoral researcher at <a class="in-text" href="https://economie.esg.uqam.ca/" target="_blank">UQAM</a>
-        and <a class="in-text" href="https://creei.ca/en/" target="_blank">CREEi</a>.
-        I am also associated with <a class="in-text" href="https://wealthproject.gc.cuny.edu/" target="_blank">The GC Wealth Project</a>
-        at the Stone Center on Socio-Economic Inequality (CUNY).<br/><br/>
-        <!-- <strong>Fields</strong>: macroeconomics, public economics, labour economics.<br/><br/> -->
-        <strong>Research interests</strong>: macroeconomics, inequality.<br/><br/>
-        For more details, check my <a class="in-text" href="./assets/CV_eng_econ.pdf" target="_blank">CV (English)</a> or contact me at rella.gia(at)gmail.com. <br/><br/>
+<main>
 
-        
-      <hr class="lang-divider"/>
-  
-   <!-- a -->
-   <!-- b -->
-      
-      <p class="lang-block">
-        Je suis chercheur postdoctoral à l'<a class="in-text" href="https://economie.esg.uqam.ca/" target="_blank">UQAM</a>
-        et au <a class="in-text" href="https://creei.ca/en/" target="_blank">CREEi</a>.
-        Je suis également associé au <a class="in-text" href="https://wealthproject.gc.cuny.edu/" target="_blank">GC Wealth Project</a>
-        du Stone Center on Socio-Economic Inequality (CUNY).<br/><br/>
-        <!-- <strong>Domaine de recherche</strong> : macroéconomie, économie publique, économie du travail.<br/><br/> -->
-        <strong>Thèmes de recherche</strong> : macroéconomie, inégalités.<br/><br/>
-        Pour plus de détails, consultez mon <a class="tag" href="assets/CV_fr_econ.pdf" target="_blank">CV (Français)</a>
-        ou contactez-moi à l'adresse rella.gia(at)gmail.com. <br/><br/>
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="en">
+      <p>I am a postdoctoral researcher at <a href="https://economie.esg.uqam.ca/" target="_blank">UQAM</a>
+      and <a href="https://creei.ca/en/" target="_blank">CREEi</a>.
+      I am also associated with <a href="https://wealthproject.gc.cuny.edu/" target="_blank">The GC Wealth Project</a>
+      at the Stone Center on Socio-Economic Inequality (CUNY).</p>
+      <p><strong>Research interests</strong>: macroeconomics, inequality, labor, automation.</p>
+      <p>For more details, check my <a href="assets/CV_eng_econ.pdf" target="_blank">CV</a> or contact me at rella.gia(at)gmail.com.</p>
+    </div>
+    <div class="fr">
+      <p>Je suis chercheur postdoctoral à l'<a href="https://economie.esg.uqam.ca/" target="_blank">UQAM</a>
+      et au <a href="https://creei.ca/en/" target="_blank">CREEi</a>.
+      Je suis également associé au <a href="https://wealthproject.gc.cuny.edu/" target="_blank">GC Wealth Project</a>
+      du Stone Center on Socio-Economic Inequality (CUNY).</p>
+      <p><strong>Thèmes de recherche</strong> : macroéconomie, inégalités, travail, automatisation.</p>
+      <p>Pour plus de détails, consultez mon <a href="assets/CV_fr_econ.pdf" target="_blank">CV</a>
+      ou contactez-moi à l'adresse rella.gia(at)gmail.com.</p>
+    </div>
+    <div class="it">
+      <p>Sono ricercatore post-dottorato presso l'<a href="https://economie.esg.uqam.ca/" target="_blank">UQAM</a>
+      e il <a href="https://creei.ca/en/" target="_blank">CREEi</a>.
+      Sono inoltre associato a <a href="https://wealthproject.gc.cuny.edu/" target="_blank">The GC Wealth Project</a>
+      presso lo Stone Center on Socio-Economic Inequality (CUNY).</p>
+      <p><strong>Interessi di ricerca</strong>: macroeconomia, disuguaglianza, lavoro, automazione.</p>
+      <p>Per maggiori dettagli, consulta il mio <a href="assets/CV_eng_econ.pdf" target="_blank">CV (in inglese)</a>
+      o scrivimi a rella.gia(at)gmail.com.</p>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section id="publications">
+    <h2><span class="en">Publications</span><span class="fr">Publications</span><span class="it">Pubblicazioni</span></h2>
+
+    <p class="paper">
+      <span class="papertitle">Monetary policy and the wealth distribution</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Alessandro Franconi<br/>
+      <span class="en">accepted by</span><span class="fr">accepté par</span><span class="it">accettato da</span> <em class="journal">Journal of Money, Credit and Banking</em><br/>
+      <a href="assets/paper.pdf" target="_blank"><span class="en">latest version (Dec 2025)</span><span class="fr">dernière version (déc. 2025)</span><span class="it">ultima versione (dic. 2025)</span></a>
     </p>
 
+    <p class="paper">
+      <a href="https://www.nature.com/articles/s41597-026-07105-6" target="_blank"><span class="papertitle">Wealth Composition, Distribution, and Transmission: The GC Wealth Project Data Warehouse</span></a><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> The GC Wealth Project Team<br/>
+      <em class="journal">Scientific Data (Nature)</em>
+    </p>
 
-      
-      <p class="header pt-5">Publications</p>
+    <p class="paper">
+      <a href="https://www.sciencedirect.com/science/article/pii/S016407042500059X" target="_blank"><span class="papertitle">Time-varying interactions between monetary and housing credit policy</span></a><br/>
+      <em class="journal">Journal of Macroeconomics</em>, 2025<br/>
+      <a href="assets/rella_JoM.pdf" target="_blank"><span class="en">article</span><span class="fr">article</span><span class="it">articolo</span></a>
+      <span class="tagsep">|</span>
+      <a href="assets/rella_JoM_appendix.pdf" target="_blank"><span class="en">appendix</span><span class="fr">annexe</span><span class="it">appendice</span></a>
+    </p>
 
-     <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">Monetary policy and the wealth distribution </span><br/>
-          with/avec Alessandro Franconi<br/>
-          accepted/accepté par, <strong>Journal of Money, Credit and Banking</strong> <br/>
-          <a class="tag" href="assets/paper.pdf" target="_blank">latest version/dernière version (Dec 2025) </a>
-        </p>
-      </div>
-      
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <a href="https://www.nature.com/articles/s41597-026-07105-6" target="_blank">
-            <span class="papertitle">Wealth Composition, Distribution, and Transmission: The GC Wealth Project Data Warehouse</span>
-          </a><br/>
-          with/avec The GC Wealth Project Team<br/>
-          <strong>Scientific Data (Nature)</strong> <br/>
-        </p>
-      </div>
+    <p class="paper">
+      <a href="https://www.sciencedirect.com/science/article/pii/S0264999323001414" target="_blank"><span class="papertitle">What are firms borrowing for? The role of financial assets</span></a><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Leila Davis, Joao de Souza, YK Kim<br/>
+      <em class="journal">Economic Modelling</em>, 2023<br/>
+      <a href="assets/rella_EM.pdf" target="_blank"><span class="en">article</span><span class="fr">article</span><span class="it">articolo</span></a>
+    </p>
+  </section>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <a href="https://www.sciencedirect.com/science/article/pii/S016407042500059X" target="_blank">
-            <span class="papertitle">Time-varying interactions between monetary and housing credit policy</span>
-          </a><br/>
-          <strong>Journal of Macroeconomics</strong>, 2025<br/>
-          <a class="tag" href="assets/rella_JoM.pdf" target="_blank">article</a>
-          <span class="tagsep">|</span>
-          <a class="tag" href="assets/rella_JoM_appendix.pdf" target="_blank">appendix</a>
-        </p>
-      </div>
+  <!-- ================= WORKING PAPERS ================= -->
+  <section id="working-papers">
+    <h2><span class="en">Working papers</span><span class="fr">Cahiers de recherche</span><span class="it">Working paper</span></h2>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <a href="https://www.sciencedirect.com/science/article/pii/S0264999323001414" target="_blank">
-            <span class="papertitle">What are firms borrowing for? The role of financial assets</span>
-          </a><br/>
-          with/avec Leila Davis, Joao de Souza, YK Kim<br/>
-          <strong>Economic Modelling</strong>, 2023<br/>
-          <a class="tag" href="assets/rella_EM.pdf" target="_blank">article</a>
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">A balancing act? Local fiscal resilience after mine closures</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Clara Dallaire-Fortier, 2025
+    </p>
 
-      <p class="header pt-5">Working papers / Cahier de recherche</p>
+    <p class="paper">
+      <span class="papertitle">Unequal Tightening: Monetary Policy and Heterogeneous Labor Market Outcomes across the Wage Distribution</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Luca Giangregorio<br/>
+      <em class="note"><span class="en">draft available upon request</span><span class="fr">version préliminaire disponible sur demande</span><span class="it">bozza disponibile su richiesta</span></em>
+    </p>
+  </section>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">A balancing act? Local fiscal resilience after mine closures</span><br/>
-          with/avec Clara Dallaire-Fortier, 2025
-        </p>
-      </div>
+  <!-- ================= WORK IN PROGRESS ================= -->
+  <section id="work-in-progress">
+    <h2><span class="en">Work in progress</span><span class="fr">Recherche en cours</span><span class="it">Ricerche in corso</span></h2>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">The GC Wealth Project Data Warehouse v.1.2 – Documentation</span><br/>
-          with/avec The GC Wealth Project Team, 2024<br/>
-          <a class="tag" href="https://osf.io/preprints/socarxiv/pwm2e_v1" target="_blank">Stone Center Working Paper</a>
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">Labor mobility and cross-country unemployment</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Jonathan Créchet, Raquel Fonseca
+    </p>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">The GC Wealth Project Data Warehouse v.1 – Documentation</span><br/>
-          with/avec The GC Wealth Project Team, 2023<br/>
-          <a class="tag" href="https://osf.io/preprints/socarxiv/ta67n/" target="_blank">Stone Center Working Paper</a>
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">Wealth losses from climate policies: aggregate and distributional dynamics</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Max Longmuir, Salvatore Morelli
+    </p>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">Macroeconomic effects of household debt: a survey of the empirical literature</span><br/>
-          2021 (dormant) <br/>
-          <a class="tag" href="https://giacomorella.github.io/assets/survey_rella.pdf" target="_blank">article</a>
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">Automation and labor reinstatement in Canada</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> Raquel Fonseca
+    </p>
+  </section>
 
-      <p class="header pt-5">Work in progress / Recherche en cours</p>
+  <!-- ================= OTHER WORKS ================= -->
+  <section id="other-works">
+    <h2><span class="en">Other works</span><span class="fr">Autres travaux</span><span class="it">Altri lavori</span></h2>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">Unequal Tightening: Monetary Policy and Heterogeneous Labor Market Outcomes across the Wage Distribution</span><br/>
-          with/avec Luca Giangregorio
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">The GC Wealth Project Data Warehouse v.1.2 – Documentation</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> The GC Wealth Project Team, 2024<br/>
+      <a href="https://osf.io/preprints/socarxiv/pwm2e_v1" target="_blank">Stone Center Working Paper</a>
+    </p>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">Labor mobility and cross-country unemployment</span><br/>
-          with/avec Jonathan Créchet, Raquel Fonseca
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">The GC Wealth Project Data Warehouse v.1 – Documentation</span><br/>
+      <span class="en">with</span><span class="fr">avec</span><span class="it">con</span> The GC Wealth Project Team, 2023<br/>
+      <a href="https://osf.io/preprints/socarxiv/ta67n/" target="_blank">Stone Center Working Paper</a>
+    </p>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">Wealth losses from climate policies: aggregate and distributional dynamics</span><br/>
-          with/avec Max Longmuir, Salvatore Morelli
-        </p>
-      </div>
+    <p class="paper">
+      <span class="papertitle">Macroeconomic effects of household debt: a survey of the empirical literature</span><br/>
+      2021 (<span class="en">dormant</span><span class="fr">en pause</span><span class="it">in sospeso</span>)<br/>
+      <a href="assets/survey_rella.pdf" target="_blank"><span class="en">article</span><span class="fr">article</span><span class="it">articolo</span></a>
+    </p>
+  </section>
 
-      <div class="py-2">
-        <p class="paper my-2 pl-2">
-          <span class="papertitle">Automation and labor reinstatement in Canada</span><br/>
-          with/avec Raquel Fonseca
-        </p>
-      </div>
+  <!-- ================= TEACHING ================= -->
+  <section id="teaching">
+    <h2><span class="en">Teaching</span><span class="fr">Enseignement</span><span class="it">Didattica</span></h2>
 
-      <p class="header pt-5">Teaching / Enseignement</p>
-      <!--  <p><a href="teaching/eco8530/">ECO8530 - Investissement et risque</a></p> -->
-      <span class="papertitle">ECO8530 - Investissement et risque</span><br/>  
-      <a class="tag" href="assets/eco8530_syllabus.pdf" target="_blank">syllabus (2026)</a>
-    </div>
-  </div>
-</div>
-   <hr class="lang-divider"/>
+    <p class="paper">
+      <span class="papertitle">ECO8530 – Investissement et risque</span> (UQAM)<br/>
+      <a href="assets/eco8530_syllabus.pdf" target="_blank"><span class="en">syllabus (2026)</span><span class="fr">plan de cours (2026)</span><span class="it">programma (2026)</span></a>
+    </p>
+  </section>
 
-<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" crossorigin="anonymous" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" crossorigin="anonymous" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"></script>
-<script src="assets/style-2.js"></script>
+  <!-- ================= OTHER ================= -->
+  <section id="other">
+    <h2><span class="en">Other</span><span class="fr">Autres</span><span class="it">Altro</span></h2>
+
+    <p class="paper">
+      <span class="papertitle"><span class="en">Reading</span><span class="fr">Lectures</span><span class="it">Letture</span></span><br/>
+      <span class="en">I keep track of what I read on</span><span class="fr">Je garde une trace de mes lectures sur</span><span class="it">Tengo traccia delle mie letture su</span>
+      <a href="https://goodreads.com/giacomorella" target="_blank">Goodreads</a>.
+    </p>
+
+    <!-- Add more items here, e.g.:
+    <p class="paper">
+      <span class="papertitle"><span class="en">Title</span><span class="fr">Titre</span><span class="it">Titolo</span></span><br/>
+      <span class="en">Text…</span><span class="fr">Texte…</span><span class="it">Testo…</span>
+    </p>
+    -->
+
+    <p class="mobile-links">
+      <a href="https://scholar.google.it/citations?user=Tx_LSSMAAAAJ&amp;hl=it" target="_blank">Google Scholar</a><span class="tagsep">|</span><a href="mailto:rella.gia@gmail.com">Email</a><span class="tagsep">|</span><a href="https://github.com/giacomorella" target="_blank">GitHub</a><span class="tagsep">|</span><a href="https://www.linkedin.com/in/giacomo-rella-a600345a/" target="_blank">LinkedIn</a>
+    </p>
+  </section>
+
+</main>
+
+<script>
+  // Language buttons
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll("[data-set-lang]");
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === lang ? "true" : "false"); });
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setLang); }); });
+  setLang(root.getAttribute("data-lang"));
+
+  // Light / dark toggle (shows the symbol of the theme you would switch to)
+  var themeBtn = document.getElementById("theme-toggle");
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+    var toLight = theme === "dark";
+    themeBtn.textContent = toLight ? "\u2600" : "\u263E";   // ☀ or ☾
+    var label = toLight ? "Light background" : "Dark background";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label;
+  }
+  themeBtn.addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  setTheme(root.getAttribute("data-theme"));
+
+  // Highlight the menu item of the section currently on screen
+  var links = document.querySelectorAll(".nav a");
+  var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+  function updateActive() {
+    var y = window.scrollY + window.innerHeight * 0.3;
+    var current = 0;
+    sections.forEach(function (s, i) { if (s.offsetTop <= y) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle("active", i === current); });
+  }
+  window.addEventListener("scroll", updateActive, { passive: true });
+  window.addEventListener("resize", updateActive);
+  updateActive();
+</script>
+
 </body>
 </html>
